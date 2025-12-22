@@ -62,3 +62,19 @@ def allposts(request):
         'posts': posts,
     }
     return render(request, 'all_posts.html', context)
+
+
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+
+@login_required
+
+def like_post(request, slug):
+    post = get_object_or_404(Post, slug = slug)
+
+    if request.user in post.likes.all():
+        post.likes.remove(request.user)
+    else:
+        post.likes.add(request.user)   
+
+    return redirect('post-detail', slug = post.slug)     
